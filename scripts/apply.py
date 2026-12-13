@@ -24,7 +24,7 @@ def replace(path, old, new):
 # 1. Unnoetige Module nicht mehr bauen
 MODULES = "plugins/CMakeLists.txt"
 for name in ["aja", "aja-output-ui", "decklink", "decklink-captions", "decklink-output-ui",
-             "frontend-tools", "nv-filters", "obs-nvenc", "obs-vst", "vlc-video"]:
+             "frontend-tools", "vlc-video"]:
     file = obs / MODULES
     text = file.read_text(encoding="utf-8")
     text, hits = re.subn(rf"add_core_module\(\s*{name}(?=[\s)])[^)]*\)", f"# entfernt: {name}", text)

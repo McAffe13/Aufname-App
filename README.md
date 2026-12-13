@@ -13,7 +13,7 @@ Schlankes OBS Studio (Basis: 33.0.3) für Aufnahmen und Streams auf schwachen Wi
 | Vorschau | Pausiert, während du aufnimmst oder streamst und in einem anderen Fenster bist |
 | Priorität | "Höher als normal" |
 | Oberfläche | Design "Klar" mit großen farbigen Knöpfen (Rot: Aufnahme, Lila: Stream, Grün: Clip speichern), Übergänge-Fenster ausgeblendet |
-| Entfernt | AJA, Decklink, NVIDIA-Filter und -Encoder, VST, VLC-Quelle, Skripte/Tools |
+| Entfernt | AJA, Decklink, VLC-Quelle, Skripte/Tools |
 | Aus | OBS-Updater (eigener Updater stattdessen), automatischer Einrichtungsassistent |
 
 Behalten: Bildschirm-/Spielaufnahme, Mikro und Desktop-Ton, Webcam, Szenen, Streaming, Replay-Buffer, Browser-Quelle (für Alerts).
