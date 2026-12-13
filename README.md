@@ -1,1 +1,46 @@
 # Aufname-App
+
+Schlankes OBS Studio (Basis: 33.0.3) für Aufnahmen und Streams auf schwachen Windows-11-Laptops mit Intel-Arc-Grafik.
+
+## Was anders ist als bei OBS
+
+| Bereich | Änderung |
+|---|---|
+| Encoder | Intel Quick Sync (QSV) ist Standard, die CPU bleibt frei |
+| Video | 1080p Ausgabe, 60 FPS, bilineare Skalierung (höchstens so groß wie dein Bildschirm) |
+| Aufnahme | Eigene hohe Qualität statt Stream-Qualität |
+| Replay-Buffer | Aktiviert, 30 Sekunden |
+| Priorität | "Höher als normal" |
+| Oberfläche | Design "Klar", Übergänge-Fenster ausgeblendet |
+| Entfernt | AJA, Decklink, NVIDIA-Filter und -Encoder, VST, VLC-Quelle, WebSocket-Fernsteuerung, Skripte/Tools |
+| Aus | Auto-Updater, automatischer Einrichtungsassistent |
+
+Behalten: Bildschirm-/Spielaufnahme, Mikro und Desktop-Ton, Webcam, Szenen, Streaming, Replay-Buffer, Browser-Quelle (für Alerts).
+
+## Herunterladen
+
+1. Oben auf **Actions** > neuester grüner Lauf **Windows-Build**.
+2. Unten bei **Artifacts** `Aufname-App-windows-x64` laden und entpacken.
+3. `bin\64bit\obs64.exe` starten.
+
+Die App läuft portabel: Einstellungen liegen im Ordner selbst, ein installiertes OBS bleibt unberührt.
+
+## Erste Schritte
+
+- Sprache: *Settings > General > Language > Deutsch*
+- Quellen: **+** > *Spielaufnahme* oder *Bildschirmaufnahme*, dazu *Videoaufnahmegerät* für die Webcam
+- Streamen: *Einstellungen > Stream* > Twitch oder YouTube > **Streamschlüssel** einfügen. Die Konto-Anmeldung funktioniert in diesem Build nicht.
+
+Tipps für 8 GB RAM: [docs/schwacher-laptop.md](docs/schwacher-laptop.md)
+
+## Aufbau
+
+- `scripts/apply.py` – alle Änderungen am OBS-Code
+- `overlay/` – zusätzliche Dateien
+- `.github/workflows/windows.yml` – baut die Windows-Version
+
+Der OBS-Code wird beim Bauen frisch geladen und nicht hier kopiert. Für ein Update `OBS_VERSION` im Workflow ändern.
+
+## Lizenz
+
+OBS Studio steht unter GPL-2.0 oder neuer. Wer die App weitergibt, muss auch den Quellcode der Änderungen mitgeben.

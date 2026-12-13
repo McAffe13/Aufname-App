@@ -1,0 +1,21 @@
+@OBSThemeMeta {
+    name: 'Klar';
+    id: 'com.obsproject.Yami.Klar';
+    extends: 'com.obsproject.Yami';
+    author: 'McAffe13';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    --grey6: rgb(18,19,23);
+    --grey7: rgb(26,28,34);
+    --grey8: rgb(34,37,45);
+
+    --primary: rgb(86,70,200);
+    --primary_light: rgb(112,96,226);
+    --primary_dark: rgb(60,48,148);
+
+    --border_radius: 6px;
+    --border_radius_small: 4px;
+    --border_radius_large: 8px;
+}

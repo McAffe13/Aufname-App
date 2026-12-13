@@ -1,0 +1,61 @@
+name: Windows-Build
+
+on:
+  push:
+    branches: [main]
+    paths: [scripts/**, overlay/**, .github/workflows/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-build
+  cancel-in-progress: true
+
+env:
+  OBS_VERSION: 33.0.3
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: app
+
+      - uses: actions/checkout@v6
+        with:
+          repository: obsproject/obs-studio
+          ref: ${{ env.OBS_VERSION }}
+          path: obs
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Aufname-App Änderungen anwenden
+        run: python app/scripts/apply.py obs
+
+      - name: Bauen
+        uses: ./obs/.github/actions/build-obs
+        with:
+          target: x64
+          config: RelWithDebInfo
+          workingDirectory: ${{ github.workspace }}/obs
+
+      - name: Portable Version zusammenstellen
+        run: |
+          $out = "obs/build_x64/install"
+          if (-not (Test-Path "$out/bin/64bit/obs64.exe")) { throw "obs64.exe fehlt" }
+          New-Item -ItemType File -Path "$out/portable_mode.txt" -Force | Out-Null
+          Copy-Item obs/COPYING "$out/LIZENZ-GPL.txt"
+          Get-ChildItem $out -Recurse -Filter *.pdb | Remove-Item
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Aufname-App-windows-x64
+          path: obs/build_x64/install
+          retention-days: 30
