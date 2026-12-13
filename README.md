@@ -43,6 +43,10 @@ Die App nutzt denselben Ordner wie OBS (`%APPDATA%\obs-studio`). Szenen, Profile
 
 Wer eine alte Zip-Version hat: Ordner löschen und die Setup.exe nutzen.
 
+## Minecraft
+
+*Extras > Minecraft Java aufnehmen* (oder Bedrock) legt eine passende Spielaufnahme in die aktuelle Szene, bildschirmfüllend hinter Webcam und Overlays. Bleibt das Bild schwarz: Minecraft und die App in den Windows-Grafikeinstellungen auf dieselbe Grafikkarte stellen.
+
 ## Extras
 
 Im Menü **Extras**: StreamElements- oder Streamlabs-Overlay per Link in die aktuelle Szene einfügen und die Dashboards öffnen. Ohne diese Schritte wird nichts geladen.

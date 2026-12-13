@@ -222,5 +222,46 @@ replace(BASIC, "\tauto updatePreviewSaver = [this]() {\n",
 \tauto updatePreviewSaver = [this]() {
 """)
 
+# 17. Minecraft: Spielaufnahme mit einem Klick einrichten
+replace(BASIC, "\textras->addSeparator();\n\tQAction *ramSaver",
+        """\tauto addMinecraft = [this](const QString &edition, const char *window) {
+\t\tOBSScene scene = GetCurrentScene();
+\t\tif (!scene)
+\t\t\treturn;
+
+\t\tQString name = "Minecraft " + edition;
+\t\tfor (int i = 2; OBSSourceAutoRelease(obs_get_source_by_name(name.toUtf8().constData())); i++)
+\t\t\tname = "Minecraft " + edition + " " + QString::number(i);
+
+\t\tOBSDataAutoRelease settings = obs_data_create();
+\t\tobs_data_set_string(settings, "capture_mode", "window");
+\t\tobs_data_set_string(settings, "window", window);
+\t\tobs_data_set_int(settings, "priority", 2); /* Fenster ueber die .exe finden */
+\t\tobs_data_set_bool(settings, "capture_cursor", true);
+\t\tOBSSourceAutoRelease source =
+\t\t\tobs_source_create("game_capture", name.toUtf8().constData(), settings, nullptr);
+\t\tif (!source)
+\t\t\treturn;
+
+\t\tobs_sceneitem_t *item = obs_scene_add(scene, source);
+\t\tobs_video_info ovi;
+\t\tif (item && obs_get_video_info(&ovi)) {
+\t\t\tvec2 size;
+\t\t\tvec2_set(&size, float(ovi.base_width), float(ovi.base_height));
+\t\t\tobs_sceneitem_set_bounds_type(item, OBS_BOUNDS_SCALE_INNER);
+\t\t\tobs_sceneitem_set_bounds(item, &size);
+\t\t\t/* hinter Webcam und Overlays legen */
+\t\t\tobs_sceneitem_set_order(item, OBS_ORDER_MOVE_BOTTOM);
+\t\t}
+\t};
+\textras->addSeparator();
+\textras->addAction("Minecraft Java aufnehmen", this,
+\t\t\t  [addMinecraft]() { addMinecraft("Java", "Minecraft:GLFW30:javaw.exe"); });
+\textras->addAction("Minecraft Bedrock aufnehmen", this,
+\t\t\t  [addMinecraft]() { addMinecraft("Bedrock", "Minecraft:Bedrock:Minecraft.Windows.exe"); });
+
+\textras->addSeparator();
+\tQAction *ramSaver""")
+
 shutil.copytree(overlay, obs, dirs_exist_ok=True)
 print("OK: Aufname-App Aenderungen angewendet")
