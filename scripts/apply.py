@@ -31,7 +31,6 @@ for name in ["aja", "aja-output-ui", "decklink", "decklink-captions", "decklink-
     if hits != 1:
         sys.exit(f"FEHLER: Modul {name}: {hits} Treffer")
     file.write_text(text, encoding="utf-8", newline="\n")
-replace(MODULES, "\ncheck_obs_websocket()\n", "\n# entfernt: obs-websocket\n")
 
 # 2. Updater aus (sonst wuerde die App sich mit dem normalen OBS ueberschreiben)
 replace("frontend/OBSApp.cpp", "return opt_disable_updater;", "return true;")

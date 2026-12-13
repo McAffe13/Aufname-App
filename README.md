@@ -12,7 +12,7 @@ Schlankes OBS Studio (Basis: 33.0.3) für Aufnahmen und Streams auf schwachen Wi
 | Replay-Buffer | Aktiviert, 30 Sekunden |
 | Priorität | "Höher als normal" |
 | Oberfläche | Design "Klar", Übergänge-Fenster ausgeblendet |
-| Entfernt | AJA, Decklink, NVIDIA-Filter und -Encoder, VST, VLC-Quelle, WebSocket-Fernsteuerung, Skripte/Tools |
+| Entfernt | AJA, Decklink, NVIDIA-Filter und -Encoder, VST, VLC-Quelle, Skripte/Tools |
 | Aus | Auto-Updater, automatischer Einrichtungsassistent |
 
 Behalten: Bildschirm-/Spielaufnahme, Mikro und Desktop-Ton, Webcam, Szenen, Streaming, Replay-Buffer, Browser-Quelle (für Alerts).
