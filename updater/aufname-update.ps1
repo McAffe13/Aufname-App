@@ -26,7 +26,7 @@ if ($latest -le $current -or -not $asset -or $asset.digest -notlike "sha256:*") 
 Add-Type -AssemblyName System.Windows.Forms
 $owner = New-Object System.Windows.Forms.Form -Property @{ TopMost = $true }
 function Show-Box($text, $buttons = "OK") {
-    [System.Windows.Forms.MessageBox]::Show($owner, $text, "Aufname-App Update", $buttons, "Question")
+    [System.Windows.Forms.MessageBox]::Show($owner, $text, "Aufnahmeprogramm Update", $buttons, "Question")
 }
 
 $answer = Show-Box "Version $latest ist da (du hast $current).`n`nMöchtest du das installieren? Die App wird dafür neu gestartet." "YesNo"

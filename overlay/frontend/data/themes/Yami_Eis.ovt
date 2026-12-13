@@ -1,0 +1,116 @@
+@OBSThemeMeta {
+    name: 'Aufnahme Eisblau';
+    id: 'com.obsproject.Yami.Eis';
+    extends: 'com.obsproject.Yami';
+    author: 'McAffe13';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    --grey1: #32506e;
+    --grey2: #32506e;
+    --grey3: #32506e;
+    --grey4: #1e3044;
+    --grey5: #1e3044;
+    --grey6: #14202e;
+    --grey7: #0b131d;
+    --grey8: #0b131d;
+
+    --primary: #2f8fd1;
+    --primary_light: #8fdcff;
+    --primary_lighter: #8fdcff;
+    --primary_dark: #1f6397;
+    --primary_darker: #1f6397;
+
+    --border_radius: 8px;
+    --border_radius_small: 6px;
+    --border_radius_large: 12px;
+}
+
+/* Fenster wie Karten mit eigener Kopfzeile */
+QMainWindow::separator {
+    width: 8px;
+    height: 8px;
+}
+
+QDockWidget::title {
+    background-color: #1e3044;
+    padding: 8px 12px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom: 2px solid #2f8fd1;
+}
+
+OBSDock > QWidget {
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* Listen: runde Eintraege mit Abstand */
+QListWidget::item,
+SourceTreeItem {
+    border-radius: 6px;
+    padding: 7px 10px;
+}
+
+QListView::item:selected,
+QListWidget::item:selected {
+    background-color: #1f6397;
+}
+
+QMenuBar::item {
+    border-radius: 6px;
+}
+
+QPushButton {
+    border-radius: 8px;
+}
+
+/* Grosse Hauptknoepfe */
+#streamButton,
+#recordButton,
+#replayBufferButton,
+#saveReplayButton {
+    min-height: 34px;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+#recordButton,
+#recordButton:!hover:!pressed.state-active {
+    background-color: #c42b3e;
+    border-color: #c42b3e;
+    color: white;
+}
+
+#recordButton:hover,
+#recordButton:hover:!pressed.state-active {
+    background-color: #e03a4e;
+    border-color: #e03a4e;
+}
+
+#streamButton,
+#streamButton:!hover:!pressed.state-active {
+    background-color: #2f8fd1;
+    border-color: #2f8fd1;
+    color: white;
+}
+
+#streamButton:hover,
+#streamButton:hover:!pressed.state-active {
+    background-color: #1f6397;
+    border-color: #1f6397;
+}
+
+#saveReplayButton,
+#saveReplayButton:!hover:!pressed.state-active {
+    background-color: #18806c;
+    border-color: #18806c;
+    color: white;
+}
+
+#saveReplayButton:hover,
+#saveReplayButton:hover:!pressed.state-active {
+    background-color: #209c84;
+    border-color: #209c84;
+}

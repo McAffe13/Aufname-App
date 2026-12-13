@@ -165,7 +165,29 @@ replace(BASIC, '#include <QProcess>\n',
 replace("cmake/windows/compilerconfig.cmake", "set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT ProgramDatabase)",
         "set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT Embedded)")
 replace("CMakePresets.json", '"VIRTUALCAM_GUID": {"type": "STRING", "value": "A3FCE0F5-3493-419F-958A-ABA1250EC20B"},\n        "ENABLE_BROWSER": true\n      }\n    },\n    {\n      "name": "windows-ci-x64"',
-        '"VIRTUALCAM_GUID": {"type": "STRING", "value": "A3FCE0F5-3493-419F-958A-ABA1250EC20B"},\n        "ENABLE_BROWSER": true,\n        "ENABLE_CCACHE": true\n      }\n    },\n    {\n      "name": "windows-ci-x64"')
+        '"VIRTUALCAM_GUID": {"type": "STRING", "value": "A3FCE0F5-3493-419F-958A-ABA1250EC20B"},\n        "ENABLE_BROWSER": true,\n        "ENABLE_WHATSNEW": false,\n        "ENABLE_CCACHE": true\n      }\n    },\n    {\n      "name": "windows-ci-x64"')
+
+# 13. Eigenes Design getrennt vom normalen OBS speichern (sonst gewinnt das OBS-Design)
+for path, count in [("frontend/OBSApp_Themes.cpp", 3), ("frontend/settings/OBSBasicSettings_Appearance.cpp", 1)]:
+    file = obs / path
+    text = file.read_text(encoding="utf-8")
+    if text.count('"Appearance", "Theme"') != count:
+        sys.exit(f"FEHLER: {path}: Design-Schluessel nicht gefunden")
+    file.write_text(text.replace('"Appearance", "Theme"', '"Appearance", "ThemeAufnahme"'), encoding="utf-8", newline="\n")
+
+# 14. Eigener Name im Fenstertitel
+replace(BASIC, 'name << "OBS ";', 'name << "Aufnahmeprogramm ";')
+
+# 15. NVIDIA-Karte vor Intel-Grafik bevorzugen (fuer PCs mit beidem)
+replace(BASIC, 'bool useNV = EncoderAvailable("ffmpeg_nvenc") && !oldEncDefaults;',
+        'bool useNV = EncoderAvailable("obs_nvenc_h264_tex") && !oldEncDefaults;')
+file = obs / BASIC
+text = file.read_text(encoding="utf-8")
+old = "useQSV ? SIMPLE_ENCODER_QSV\n\t\t\t\t\t : useNV ? SIMPLE_ENCODER_NVENC : SIMPLE_ENCODER_X264);"
+if text.count(old) != 2:
+    sys.exit("FEHLER: Encoder-Reihenfolge nicht gefunden")
+file.write_text(text.replace(old, "useNV ? SIMPLE_ENCODER_NVENC\n\t\t\t\t\t : useQSV ? SIMPLE_ENCODER_QSV : SIMPLE_ENCODER_X264);"),
+                encoding="utf-8", newline="\n")
 
 shutil.copytree(overlay, obs, dirs_exist_ok=True)
 print("OK: Aufname-App Aenderungen angewendet")

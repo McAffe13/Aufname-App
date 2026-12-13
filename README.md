@@ -1,4 +1,4 @@
-# Aufname-App
+# Aufnahmeprogramm
 
 Schlankes OBS Studio (Basis: 33.0.3) für Aufnahmen und Streams auf schwachen Windows-11-Laptops mit Intel-Arc-Grafik.
 
@@ -12,7 +12,7 @@ Schlankes OBS Studio (Basis: 33.0.3) für Aufnahmen und Streams auf schwachen Wi
 | Replay-Buffer | Aktiviert, 30 Sekunden, höchstens 256 MB |
 | Vorschau | Pausiert, während du aufnimmst oder streamst und in einem anderen Fenster bist |
 | Priorität | "Höher als normal" |
-| Oberfläche | Design "Klar" mit großen farbigen Knöpfen (Rot: Aufnahme, Lila: Stream, Grün: Clip speichern), Übergänge-Fenster ausgeblendet |
+| Oberfläche | Vier eigene Designs (Grau, Neon, Schwarz-Rot, Eisblau) unter *Einstellungen > Darstellung*, große farbige Knöpfe, Übergänge-Fenster ausgeblendet |
 | Entfernt | AJA, Decklink, VLC-Quelle, Skripte/Tools |
 | Aus | OBS-Updater (eigener Updater stattdessen), automatischer Einrichtungsassistent |
 
@@ -36,7 +36,7 @@ Ein neues Release entsteht bei jedem erfolgreichen Build.
 Die App nutzt denselben Ordner wie OBS (`%APPDATA%\obs-studio`). Szenen, Profile und Einstellungen sind in beiden gleich.
 
 - Nicht beide gleichzeitig benutzen.
-- Wer schon OBS eingerichtet hat, behält seine Einstellungen. Die Voreinstellungen oben gelten dann nicht; das Design "Klar" lässt sich unter *Einstellungen > Darstellung* wählen.
+- Wer schon OBS eingerichtet hat, behält seine Einstellungen. Die Voreinstellungen oben gelten dann nicht; das Design wird getrennt von OBS gespeichert.
 - Quellen, die nur das volle OBS kann (z. B. VLC-Quelle), funktionieren hier nicht.
 - Beim ersten Start werden Szenen und Profile nach `basic-sicherung-vor-aufname-app` gesichert.
 - Das normale OBS sollte aktuell sein (Version 33).

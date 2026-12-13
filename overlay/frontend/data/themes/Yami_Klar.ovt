@@ -1,5 +1,5 @@
 @OBSThemeMeta {
-    name: 'Klar';
+    name: 'Aufnahme Grau';
     id: 'com.obsproject.Yami.Klar';
     extends: 'com.obsproject.Yami';
     author: 'McAffe13';
@@ -7,17 +7,63 @@
 }
 
 @OBSThemeVars {
-    --grey6: rgb(18,19,23);
-    --grey7: rgb(26,28,34);
-    --grey8: rgb(34,37,45);
+    --grey1: #4e5058;
+    --grey2: #4e5058;
+    --grey3: #4e5058;
+    --grey4: #383a40;
+    --grey5: #383a40;
+    --grey6: #2b2d31;
+    --grey7: #1e1f22;
+    --grey8: #1e1f22;
 
-    --primary: rgb(86,70,200);
-    --primary_light: rgb(112,96,226);
-    --primary_dark: rgb(60,48,148);
+    --primary: #5865f2;
+    --primary_light: #7983f5;
+    --primary_lighter: #7983f5;
+    --primary_dark: #4752c4;
+    --primary_darker: #4752c4;
 
-    --border_radius: 6px;
-    --border_radius_small: 4px;
-    --border_radius_large: 8px;
+    --border_radius: 8px;
+    --border_radius_small: 6px;
+    --border_radius_large: 12px;
+}
+
+/* Fenster wie Karten mit eigener Kopfzeile */
+QMainWindow::separator {
+    width: 8px;
+    height: 8px;
+}
+
+QDockWidget::title {
+    background-color: #383a40;
+    padding: 8px 12px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom: 2px solid #5865f2;
+}
+
+OBSDock > QWidget {
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* Listen: runde Eintraege mit Abstand */
+QListWidget::item,
+SourceTreeItem {
+    border-radius: 6px;
+    padding: 7px 10px;
+}
+
+QListView::item:selected,
+QListWidget::item:selected {
+    background-color: #4752c4;
+}
+
+QMenuBar::item {
+    border-radius: 6px;
+}
+
+QPushButton {
+    border-radius: 8px;
 }
 
 /* Grosse Hauptknoepfe */
@@ -27,44 +73,44 @@
 #saveReplayButton {
     min-height: 34px;
     font-weight: bold;
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 #recordButton,
 #recordButton:!hover:!pressed.state-active {
-    background-color: rgb(196,43,62);
-    border-color: rgb(196,43,62);
+    background-color: #c42b3e;
+    border-color: #c42b3e;
     color: white;
 }
 
 #recordButton:hover,
 #recordButton:hover:!pressed.state-active {
-    background-color: rgb(224,58,78);
-    border-color: rgb(224,58,78);
+    background-color: #e03a4e;
+    border-color: #e03a4e;
 }
 
 #streamButton,
 #streamButton:!hover:!pressed.state-active {
-    background-color: rgb(112,64,208);
-    border-color: rgb(112,64,208);
+    background-color: #5865f2;
+    border-color: #5865f2;
     color: white;
 }
 
 #streamButton:hover,
 #streamButton:hover:!pressed.state-active {
-    background-color: rgb(136,86,236);
-    border-color: rgb(136,86,236);
+    background-color: #4752c4;
+    border-color: #4752c4;
 }
 
 #saveReplayButton,
 #saveReplayButton:!hover:!pressed.state-active {
-    background-color: rgb(24,128,108);
-    border-color: rgb(24,128,108);
+    background-color: #18806c;
+    border-color: #18806c;
     color: white;
 }
 
 #saveReplayButton:hover,
 #saveReplayButton:hover:!pressed.state-active {
-    background-color: rgb(32,156,132);
-    border-color: rgb(32,156,132);
+    background-color: #209c84;
+    border-color: #209c84;
 }
