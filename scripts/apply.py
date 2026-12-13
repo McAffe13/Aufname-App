@@ -102,5 +102,16 @@ replace(BASIC, '"SimpleOutput", "RecRBSize", 512', '"SimpleOutput", "RecRBSize",
 replace(DOCKS, "bottomDocksHeight * 225 / 1000", "bottomDocksHeight * 300 / 1000")
 replace(DOCKS, "{cx * 45 / 100, cx * 14 / 100, cx * 16 / 100}", "{cx * 45 / 100, cx * 14 / 100, cx * 26 / 100}")
 
+# 10. Beim Start nach Updates von dieser App fragen
+replace(BASIC, "\tauto updatePreviewSaver = [this]() {\n",
+        """\tQProcess::startDetached("powershell.exe",
+\t\t{"-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File",
+\t\t QDir::toNativeSeparators(QCoreApplication::applicationDirPath() + "/../../aufname-update.ps1"),
+\t\t "-AppPid", QString::number(QCoreApplication::applicationPid())});
+
+\tauto updatePreviewSaver = [this]() {
+""")
+replace(BASIC, '#include "OBSBasic.hpp"\n', '#include "OBSBasic.hpp"\n#include <QDir>\n#include <QProcess>\n')
+
 shutil.copytree(overlay, obs, dirs_exist_ok=True)
 print("OK: Aufname-App Aenderungen angewendet")

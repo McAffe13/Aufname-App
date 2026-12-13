@@ -3,11 +3,11 @@ name: Windows-Build
 on:
   push:
     branches: [main]
-    paths: [scripts/**, overlay/**, .github/workflows/**]
+    paths: [scripts/**, overlay/**, updater/**, .github/workflows/**]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: windows-build
@@ -27,6 +27,12 @@ jobs:
       - uses: actions/checkout@v6
         with:
           path: app
+
+      - name: Updater-Skript prüfen
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/app/updater/aufname-update.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { $errors; throw "Fehler im Updater" }
 
       - uses: actions/checkout@v6
         with:
@@ -52,6 +58,8 @@ jobs:
           if (-not (Test-Path "$out/bin/64bit/obs64.exe")) { throw "obs64.exe fehlt" }
           New-Item -ItemType File -Path "$out/portable_mode.txt" -Force | Out-Null
           Copy-Item obs/COPYING "$out/LIZENZ-GPL.txt"
+          Copy-Item app/updater/aufname-update.ps1 $out
+          Set-Content "$out/aufname-version.txt" "${{ github.run_number }}"
           Get-ChildItem $out -Recurse -Filter *.pdb | Remove-Item
 
       - uses: actions/upload-artifact@v7
@@ -59,3 +67,12 @@ jobs:
           name: Aufname-App-windows-x64
           path: obs/build_x64/install
           retention-days: 30
+
+      - name: Release veröffentlichen
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Compress-Archive -Path obs/build_x64/install/* -DestinationPath Aufname-App-windows-x64.zip
+          gh release create "v${{ github.run_number }}" Aufname-App-windows-x64.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --latest --title "Version ${{ github.run_number }}" --notes "Basis: OBS Studio ${{ env.OBS_VERSION }}. Quellcode der Änderungen: dieses Repository. Entpacken und bin\64bit\obs64.exe starten."
+          if ($LASTEXITCODE) { throw "Release fehlgeschlagen" }

@@ -14,15 +14,21 @@ Schlankes OBS Studio (Basis: 33.0.3) für Aufnahmen und Streams auf schwachen Wi
 | Priorität | "Höher als normal" |
 | Oberfläche | Design "Klar" mit großen farbigen Knöpfen (Rot: Aufnahme, Lila: Stream, Grün: Clip speichern), Übergänge-Fenster ausgeblendet |
 | Entfernt | AJA, Decklink, NVIDIA-Filter und -Encoder, VST, VLC-Quelle, Skripte/Tools |
-| Aus | Auto-Updater, automatischer Einrichtungsassistent |
+| Aus | OBS-Updater (eigener Updater stattdessen), automatischer Einrichtungsassistent |
 
 Behalten: Bildschirm-/Spielaufnahme, Mikro und Desktop-Ton, Webcam, Szenen, Streaming, Replay-Buffer, Browser-Quelle (für Alerts).
 
 ## Herunterladen
 
-1. Oben auf **Actions** > neuester grüner Lauf **Windows-Build**.
-2. Unten bei **Artifacts** `Aufname-App-windows-x64` laden und entpacken.
+1. Rechts auf **Releases** > neueste Version.
+2. `Aufname-App-windows-x64.zip` laden und entpacken.
 3. `bin\64bit\obs64.exe` starten.
+
+## Updates
+
+Beim Start prüft die App das neueste Release und fragt, ob sie es installieren soll. Einstellungen bleiben erhalten. Das funktioniert nur, wenn das Repository öffentlich ist.
+
+Ein neues Release entsteht bei jedem erfolgreichen Build.
 
 Die App läuft portabel: Einstellungen liegen im Ordner selbst, ein installiertes OBS bleibt unberührt.
 
@@ -44,4 +50,4 @@ Der OBS-Code wird beim Bauen frisch geladen und nicht hier kopiert. Für ein Upd
 
 ## Lizenz
 
-OBS Studio steht unter GPL-2.0 oder neuer. Wer die App weitergibt, muss auch den Quellcode der Änderungen mitgeben.
+OBS Studio steht unter GPL-2.0 oder neuer. Lizenztext: [LICENSE](LICENSE). Dies ist eine inoffizielle Version und nicht vom OBS-Projekt.
