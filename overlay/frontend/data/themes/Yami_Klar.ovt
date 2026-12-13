@@ -19,3 +19,52 @@
     --border_radius_small: 4px;
     --border_radius_large: 8px;
 }
+
+/* Grosse Hauptknoepfe */
+#streamButton,
+#recordButton,
+#replayBufferButton,
+#saveReplayButton {
+    min-height: 34px;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+#recordButton,
+#recordButton:!hover:!pressed.state-active {
+    background-color: rgb(196,43,62);
+    border-color: rgb(196,43,62);
+    color: white;
+}
+
+#recordButton:hover,
+#recordButton:hover:!pressed.state-active {
+    background-color: rgb(224,58,78);
+    border-color: rgb(224,58,78);
+}
+
+#streamButton,
+#streamButton:!hover:!pressed.state-active {
+    background-color: rgb(112,64,208);
+    border-color: rgb(112,64,208);
+    color: white;
+}
+
+#streamButton:hover,
+#streamButton:hover:!pressed.state-active {
+    background-color: rgb(136,86,236);
+    border-color: rgb(136,86,236);
+}
+
+#saveReplayButton,
+#saveReplayButton:!hover:!pressed.state-active {
+    background-color: rgb(24,128,108);
+    border-color: rgb(24,128,108);
+    color: white;
+}
+
+#saveReplayButton:hover,
+#saveReplayButton:hover:!pressed.state-active {
+    background-color: rgb(32,156,132);
+    border-color: rgb(32,156,132);
+}

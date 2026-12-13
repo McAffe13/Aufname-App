@@ -9,9 +9,10 @@ Schlankes OBS Studio (Basis: 33.0.3) für Aufnahmen und Streams auf schwachen Wi
 | Encoder | Intel Quick Sync (QSV) ist Standard, die CPU bleibt frei |
 | Video | 1080p Ausgabe, 60 FPS, bilineare Skalierung (höchstens so groß wie dein Bildschirm) |
 | Aufnahme | Eigene hohe Qualität statt Stream-Qualität |
-| Replay-Buffer | Aktiviert, 30 Sekunden |
+| Replay-Buffer | Aktiviert, 30 Sekunden, höchstens 256 MB |
+| Vorschau | Pausiert, während du aufnimmst oder streamst und in einem anderen Fenster bist |
 | Priorität | "Höher als normal" |
-| Oberfläche | Design "Klar", Übergänge-Fenster ausgeblendet |
+| Oberfläche | Design "Klar" mit großen farbigen Knöpfen (Rot: Aufnahme, Lila: Stream, Grün: Clip speichern), Übergänge-Fenster ausgeblendet |
 | Entfernt | AJA, Decklink, NVIDIA-Filter und -Encoder, VST, VLC-Quelle, Skripte/Tools |
 | Aus | Auto-Updater, automatischer Einrichtungsassistent |
 
@@ -27,7 +28,7 @@ Die App läuft portabel: Einstellungen liegen im Ordner selbst, ein installierte
 
 ## Erste Schritte
 
-- Sprache: *Settings > General > Language > Deutsch*
+- Sprache: folgt Windows, ein deutsches Windows startet auf Deutsch
 - Quellen: **+** > *Spielaufnahme* oder *Bildschirmaufnahme*, dazu *Videoaufnahmegerät* für die Webcam
 - Streamen: *Einstellungen > Stream* > Twitch oder YouTube > **Streamschlüssel** einfügen. Die Konto-Anmeldung funktioniert in diesem Build nicht.
 

@@ -77,5 +77,30 @@ replace("frontend/cmake/templates/ui-config.h.in",
         '#define DEFAULT_THEME "com.obsproject.Yami.Klar"')
 replace(APP, '"General", "ProcessPriority", "Normal"', '"General", "ProcessPriority", "AboveNormal"')
 
+# 7. Vorschau pausieren, solange aufgenommen/gestreamt wird und du in einem anderen Fenster bist (z. B. im Spiel)
+replace(BASIC, "\tTimedCheckForUpdates();\n",
+        """\tTimedCheckForUpdates();
+
+\tauto updatePreviewSaver = [this]() {
+\t\tbool away = QGuiApplication::applicationState() != Qt::ApplicationActive;
+\t\tbool wanted = previewEnabled || IsPreviewProgramMode();
+\t\tEnablePreviewDisplay(wanted && !isMinimized() && !(away && Active()));
+\t};
+\tconnect(qApp, &QGuiApplication::applicationStateChanged, this, updatePreviewSaver);
+\tconnect(this, &OBSBasic::RecordingStarted, this, updatePreviewSaver);
+\tconnect(this, &OBSBasic::StreamingStarted, this, updatePreviewSaver);
+\tconnect(this, &OBSBasic::ReplayBufStarted, this, updatePreviewSaver);
+\tconnect(this, &OBSBasic::RecordingStopped, this, updatePreviewSaver);
+\tconnect(this, &OBSBasic::StreamingStopped, this, updatePreviewSaver);
+\tconnect(this, &OBSBasic::ReplayBufStopped, this, updatePreviewSaver);
+""")
+
+# 8. Weniger Arbeitsspeicher fuer den Replay-Buffer
+replace(BASIC, '"SimpleOutput", "RecRBSize", 512', '"SimpleOutput", "RecRBSize", 256')
+
+# 9. Mehr Platz fuer die grossen Knoepfe unten
+replace(DOCKS, "bottomDocksHeight * 225 / 1000", "bottomDocksHeight * 300 / 1000")
+replace(DOCKS, "{cx * 45 / 100, cx * 14 / 100, cx * 16 / 100}", "{cx * 45 / 100, cx * 14 / 100, cx * 26 / 100}")
+
 shutil.copytree(overlay, obs, dirs_exist_ok=True)
 print("OK: Aufname-App Aenderungen angewendet")
