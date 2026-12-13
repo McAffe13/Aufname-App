@@ -21,8 +21,9 @@ Behalten: Bildschirm-/Spielaufnahme, Mikro und Desktop-Ton, Webcam, Szenen, Stre
 ## Herunterladen
 
 1. Rechts auf **Releases** > neueste Version.
-2. `Aufname-App-windows-x64.zip` laden und entpacken.
-3. `bin\64bit\obs64.exe` starten.
+2. `Aufname-App-Setup.exe` laden und starten.
+
+Die Datei ist nicht signiert: Bei der Windows-Warnung auf *Weitere Informationen* > *Trotzdem ausführen* klicken.
 
 ## Updates
 
@@ -40,7 +41,7 @@ Die App nutzt denselben Ordner wie OBS (`%APPDATA%\obs-studio`). Szenen, Profile
 - Beim ersten Start werden Szenen und Profile nach `basic-sicherung-vor-aufname-app` gesichert.
 - Das normale OBS sollte aktuell sein (Version 33).
 
-Wer von Version 4 kommt: Ordner löschen und neu herunterladen (Version 4 speicherte im eigenen Ordner).
+Wer eine alte Zip-Version hat: Ordner löschen und die Setup.exe nutzen.
 
 ## Extras
 

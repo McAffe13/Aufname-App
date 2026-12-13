@@ -17,7 +17,7 @@ try {
     $current = [int](Get-Content (Join-Path $root "aufname-version.txt") -Raw)
     $release = Invoke-RestMethod "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ "User-Agent" = "Aufname-App" } -TimeoutSec 15
     $latest = [int]($release.tag_name -replace "^v", "")
-    $asset = $release.assets | Where-Object name -eq "Aufname-App-windows-x64.zip" | Select-Object -First 1
+    $asset = $release.assets | Where-Object name -eq "Aufname-App-Setup.exe" | Select-Object -First 1
 } catch {
     exit 0  # offline, Repo noch privat oder kein Release: still bleiben
 }
@@ -35,15 +35,14 @@ if ($answer -ne "Yes") { exit 0 }
 $temp = Join-Path $env:TEMP ("aufname-update-" + [guid]::NewGuid())
 try {
     New-Item -ItemType Directory $temp | Out-Null
-    $zip = Join-Path $temp "update.zip"
+    $setup = Join-Path $temp "Aufname-App-Setup.exe"
 
     $wait = New-Object System.Windows.Forms.Form -Property @{
         Text = "Update wird geladen, bitte warten ..."; Width = 420; Height = 80; TopMost = $true; StartPosition = "CenterScreen"
     }
     $wait.Show(); $wait.Refresh()
-    Invoke-WebRequest $asset.browser_download_url -OutFile $zip -UseBasicParsing
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $asset.digest.Substring(7)) { throw "Prüfsumme stimmt nicht." }
-    Expand-Archive $zip -DestinationPath (Join-Path $temp "neu")
+    Invoke-WebRequest $asset.browser_download_url -OutFile $setup -UseBasicParsing
+    if ((Get-FileHash $setup -Algorithm SHA256).Hash -ne $asset.digest.Substring(7)) { throw "Prüfsumme stimmt nicht." }
     $wait.Close()
 
     $app = Get-Process -Id $AppPid -ErrorAction SilentlyContinue
@@ -53,8 +52,8 @@ try {
     }
     Start-Sleep -Seconds 3
 
-    # Einstellungen liegen in "config" und sind nicht im Zip, sie bleiben erhalten
-    Copy-Item (Join-Path $temp "neu\*") $root -Recurse -Force
+    $install = Start-Process $setup -ArgumentList "/SILENT", "/NORESTART", "/DIR=`"$root`"" -Wait -PassThru
+    if ($install.ExitCode -ne 0) { throw "Installation abgebrochen (Code $($install.ExitCode))." }
     Start-Process (Join-Path $root "bin\64bit\obs64.exe") -WorkingDirectory (Join-Path $root "bin\64bit")
 } catch {
     Show-Box "Update fehlgeschlagen: $($_.Exception.Message)`n`nFalls die App nicht mehr startet, lade sie neu von github.com/$Repo/releases" | Out-Null

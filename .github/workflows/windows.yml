@@ -3,7 +3,7 @@ name: Windows-Build
 on:
   push:
     branches: [main]
-    paths: [scripts/**, overlay/**, updater/**, .github/workflows/**]
+    paths: [scripts/**, overlay/**, updater/**, installer/**, .github/workflows/**]
   workflow_dispatch:
 
 permissions:
@@ -45,6 +45,22 @@ jobs:
       - name: Aufname-App Änderungen anwenden
         run: python app/scripts/apply.py obs
 
+      - name: Compiler-Zwischenspeicher holen
+        uses: actions/cache@v5
+        with:
+          path: ${{ github.workspace }}/ccache
+          key: ccache-${{ env.OBS_VERSION }}-${{ github.run_number }}
+          restore-keys: ccache-${{ env.OBS_VERSION }}-
+
+      - name: ccache installieren
+        run: |
+          choco install ccache -y --no-progress
+          $exe = Get-ChildItem "$env:ProgramData\chocolatey\lib\ccache" -Recurse -Filter ccache.exe | Select-Object -First 1
+          if (-not $exe) { throw "ccache.exe nicht gefunden" }
+          $exe.DirectoryName | Out-File $env:GITHUB_PATH -Append
+          "CCACHE_DIR=${{ github.workspace }}\ccache" | Out-File $env:GITHUB_ENV -Append
+          "CCACHE_MAXSIZE=1G" | Out-File $env:GITHUB_ENV -Append
+
       - name: Bauen
         uses: ./obs/.github/actions/build-obs
         with:
@@ -61,10 +77,25 @@ jobs:
           Set-Content "$out/aufname-version.txt" "${{ github.run_number }}"
           Get-ChildItem $out -Recurse -Filter *.pdb | Remove-Item
 
+      - name: ccache-Statistik
+        run: ccache -s
+
+      - name: Setup.exe bauen und testen
+        run: |
+          choco install innosetup -y --no-progress
+          $iscc = Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup*\ISCC.exe", "$env:ProgramFiles\Inno Setup*\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $iscc) { throw "Inno Setup nicht gefunden" }
+          Invoke-WebRequest https://aka.ms/vs/17/release/vc_redist.x64.exe -OutFile vc_redist.x64.exe
+          if ((Get-AuthenticodeSignature vc_redist.x64.exe).Status -ne "Valid") { throw "vc_redist nicht signiert" }
+          & $iscc.FullName "/DVersion=${{ github.run_number }}" "/DSource=$PWD\obs\build_x64\install" "/DOutput=$PWD\dist" "/DRedist=$PWD\vc_redist.x64.exe" app\installer\aufname.iss
+          if ($LASTEXITCODE) { throw "Inno Setup fehlgeschlagen" }
+          $p = Start-Process dist\Aufname-App-Setup.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=$env:RUNNER_TEMP\test" -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or -not (Test-Path "$env:RUNNER_TEMP\test\bin\64bit\obs64.exe")) { throw "Testinstallation fehlgeschlagen" }
+
       - uses: actions/upload-artifact@v7
         with:
-          name: Aufname-App-windows-x64
-          path: obs/build_x64/install
+          name: Aufname-App-Setup
+          path: dist/Aufname-App-Setup.exe
           retention-days: 30
 
       - name: Release veröffentlichen
@@ -72,6 +103,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          Compress-Archive -Path obs/build_x64/install/* -DestinationPath Aufname-App-windows-x64.zip
-          gh release create "v${{ github.run_number }}" Aufname-App-windows-x64.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --latest --title "Version ${{ github.run_number }}" --notes "Basis: OBS Studio ${{ env.OBS_VERSION }}. Quellcode der Änderungen: dieses Repository. Entpacken und bin\64bit\obs64.exe starten."
+          gh release create "v${{ github.run_number }}" dist/Aufname-App-Setup.exe --repo "${{ github.repository }}" --target "${{ github.sha }}" --latest --title "Version ${{ github.run_number }}" --notes "Aufname-App-Setup.exe herunterladen und starten. Basis: OBS Studio ${{ env.OBS_VERSION }}. Quellcode der Änderungen: dieses Repository."
           if ($LASTEXITCODE) { throw "Release fehlgeschlagen" }

@@ -161,5 +161,11 @@ replace(BASIC, "\tauto updatePreviewSaver = [this]() {\n",
 replace(BASIC, '#include <QProcess>\n',
         '#include <QProcess>\n#include <QDesktopServices>\n#include <QInputDialog>\n#include <QMenuBar>\n#include <QMessageBox>\n#include <QUrl>\n')
 
+# 12. Compiler-Zwischenspeicher (ccache) fuer schnellere Builds
+replace("cmake/windows/compilerconfig.cmake", "set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT ProgramDatabase)",
+        "set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT Embedded)")
+replace("CMakePresets.json", '"VIRTUALCAM_GUID": {"type": "STRING", "value": "A3FCE0F5-3493-419F-958A-ABA1250EC20B"},\n        "ENABLE_BROWSER": true\n      }\n    },\n    {\n      "name": "windows-ci-x64"',
+        '"VIRTUALCAM_GUID": {"type": "STRING", "value": "A3FCE0F5-3493-419F-958A-ABA1250EC20B"},\n        "ENABLE_BROWSER": true,\n        "ENABLE_CCACHE": true\n      }\n    },\n    {\n      "name": "windows-ci-x64"')
+
 shutil.copytree(overlay, obs, dirs_exist_ok=True)
 print("OK: Aufname-App Aenderungen angewendet")
