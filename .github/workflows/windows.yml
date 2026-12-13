@@ -52,11 +52,10 @@ jobs:
           config: RelWithDebInfo
           workingDirectory: ${{ github.workspace }}/obs
 
-      - name: Portable Version zusammenstellen
+      - name: Paket zusammenstellen
         run: |
           $out = "obs/build_x64/install"
           if (-not (Test-Path "$out/bin/64bit/obs64.exe")) { throw "obs64.exe fehlt" }
-          New-Item -ItemType File -Path "$out/portable_mode.txt" -Force | Out-Null
           Copy-Item obs/COPYING "$out/LIZENZ-GPL.txt"
           Copy-Item app/updater/aufname-update.ps1 $out
           Set-Content "$out/aufname-version.txt" "${{ github.run_number }}"

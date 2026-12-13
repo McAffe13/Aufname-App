@@ -113,5 +113,53 @@ replace(BASIC, "\tauto updatePreviewSaver = [this]() {\n",
 """)
 replace(BASIC, '#include "OBSBasic.hpp"\n', '#include "OBSBasic.hpp"\n#include <QDir>\n#include <QProcess>\n')
 
+# 11. Menue "Extras": Overlays nur dann, wenn man sie selbst hinzufuegt
+replace(BASIC, "\tauto updatePreviewSaver = [this]() {\n",
+        """\tQMenu *extras = menuBar()->addMenu("E&xtras");
+
+\tauto addOverlay = [this](const QString &service) {
+\t\tbool ok = false;
+\t\tQString url = QInputDialog::getText(this, service + "-Overlay",
+\t\t\t\t\t\t    "Overlay-Link von " + service + " einfügen (beginnt mit https://):",
+\t\t\t\t\t\t    QLineEdit::Normal, QString(), &ok)
+\t\t\t\t      .trimmed();
+\t\tif (!ok || url.isEmpty())
+\t\t\treturn;
+\t\tif (!url.startsWith("https://")) {
+\t\t\tQMessageBox::warning(this, "Extras", "Der Link muss mit https:// beginnen.");
+\t\t\treturn;
+\t\t}
+
+\t\tQString name = service + " Overlay";
+\t\tfor (int i = 2; OBSSourceAutoRelease(obs_get_source_by_name(name.toUtf8().constData())); i++)
+\t\t\tname = service + " Overlay " + QString::number(i);
+
+\t\tOBSDataAutoRelease settings = obs_data_create();
+\t\tobs_data_set_string(settings, "url", url.toUtf8().constData());
+\t\tobs_data_set_int(settings, "width", 1920);
+\t\tobs_data_set_int(settings, "height", 1080);
+\t\tobs_data_set_bool(settings, "shutdown", true);
+\t\tOBSSourceAutoRelease source =
+\t\t\tobs_source_create("browser_source", name.toUtf8().constData(), settings, nullptr);
+\t\tOBSScene scene = GetCurrentScene();
+\t\tif (source && scene)
+\t\t\tobs_scene_add(scene, source);
+\t};
+\tauto openPage = [](const char *address) { QDesktopServices::openUrl(QUrl(address)); };
+
+\textras->addAction("StreamElements-Overlay hinzufügen...", this,
+\t\t\t  [addOverlay]() { addOverlay("StreamElements"); });
+\textras->addAction("Streamlabs-Overlay hinzufügen...", this, [addOverlay]() { addOverlay("Streamlabs"); });
+\textras->addSeparator();
+\textras->addAction("StreamElements-Dashboard öffnen", this,
+\t\t\t  [openPage]() { openPage("https://streamelements.com/dashboard"); });
+\textras->addAction("Streamlabs-Dashboard öffnen", this,
+\t\t\t  [openPage]() { openPage("https://streamlabs.com/dashboard"); });
+
+\tauto updatePreviewSaver = [this]() {
+""")
+replace(BASIC, '#include <QProcess>\n',
+        '#include <QProcess>\n#include <QDesktopServices>\n#include <QInputDialog>\n#include <QMenuBar>\n#include <QMessageBox>\n#include <QUrl>\n')
+
 shutil.copytree(overlay, obs, dirs_exist_ok=True)
 print("OK: Aufname-App Aenderungen angewendet")

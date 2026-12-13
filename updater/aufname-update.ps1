@@ -6,6 +6,13 @@ $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $root = $PSScriptRoot
 
+# Einmalige Sicherung der OBS-Szenen und -Profile, weil beide Programme sie gemeinsam nutzen
+$basic = Join-Path $env:APPDATA "obs-studio\basic"
+$backup = Join-Path $env:APPDATA "obs-studio\basic-sicherung-vor-aufname-app"
+if ((Test-Path $basic) -and -not (Test-Path $backup)) {
+    Copy-Item $basic $backup -Recurse -ErrorAction SilentlyContinue
+}
+
 try {
     $current = [int](Get-Content (Join-Path $root "aufname-version.txt") -Raw)
     $release = Invoke-RestMethod "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ "User-Agent" = "Aufname-App" } -TimeoutSec 15

@@ -30,7 +30,21 @@ Beim Start prüft die App das neueste Release und fragt, ob sie es installieren 
 
 Ein neues Release entsteht bei jedem erfolgreichen Build.
 
-Die App läuft portabel: Einstellungen liegen im Ordner selbst, ein installiertes OBS bleibt unberührt.
+## Zusammen mit normalem OBS
+
+Die App nutzt denselben Ordner wie OBS (`%APPDATA%\obs-studio`). Szenen, Profile und Einstellungen sind in beiden gleich.
+
+- Nicht beide gleichzeitig benutzen.
+- Wer schon OBS eingerichtet hat, behält seine Einstellungen. Die Voreinstellungen oben gelten dann nicht; das Design "Klar" lässt sich unter *Einstellungen > Darstellung* wählen.
+- Quellen, die nur das volle OBS kann (z. B. VLC-Quelle), funktionieren hier nicht.
+- Beim ersten Start werden Szenen und Profile nach `basic-sicherung-vor-aufname-app` gesichert.
+- Das normale OBS sollte aktuell sein (Version 33).
+
+Wer von Version 4 kommt: Ordner löschen und neu herunterladen (Version 4 speicherte im eigenen Ordner).
+
+## Extras
+
+Im Menü **Extras**: StreamElements- oder Streamlabs-Overlay per Link in die aktuelle Szene einfügen und die Dashboards öffnen. Ohne diese Schritte wird nichts geladen.
 
 ## Erste Schritte
 
