@@ -1,5 +1,7 @@
 # Tipps für den 8-GB-Laptop
 
+- **Wenig RAM:** *Extras > RAM-Sparmodus* einschalten und neu starten. Overlays und Browser-Quellen sind dann aus.
+- Den Replay-Buffer nur starten, wenn du ihn brauchst, er liegt im RAM.
 - Netzteil anstecken, Windows-Energiemodus auf "Beste Leistung".
 - Intel-Grafiktreiber aktuell halten (wichtig für Quick Sync).
 - Browser und Discord-Overlay schließen, soweit möglich.

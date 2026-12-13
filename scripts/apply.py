@@ -189,5 +189,38 @@ if text.count(old) != 2:
 file.write_text(text.replace(old, "useNV ? SIMPLE_ENCODER_NVENC\n\t\t\t\t\t : useQSV ? SIMPLE_ENCODER_QSV : SIMPLE_ENCODER_X264);"),
                 encoding="utf-8", newline="\n")
 
+# 16. RAM-Sparmodus: den eingebauten Browser (Chromium) gar nicht erst laden
+replace("frontend/OBSApp.cpp", "\tpluginManager_->loadAllPlugins(portable_mode);",
+        """\tif (config_get_bool(appConfig, "General", "AufnahmeRamSparmodus"))
+\t\tobs_add_disabled_module("obs-browser");
+
+\tpluginManager_->loadAllPlugins(portable_mode);""")
+replace(BASIC, "cef = obs_browser_init_panel();",
+        'cef = config_get_bool(App()->GetAppConfig(), "General", "AufnahmeRamSparmodus") ? nullptr\n'
+        '\t\t\t\t\t\t\t\t\t\t\t\t      : obs_browser_init_panel();')
+replace(BASIC, "\t\tbool ok = false;\n\t\tQString url = QInputDialog::getText(",
+        """\t\tif (config_get_bool(App()->GetAppConfig(), "General", "AufnahmeRamSparmodus")) {
+\t\t\tQMessageBox::information(this, "Extras",
+\t\t\t\t\t\t "Overlays brauchen den Browser. Schalte zuerst den RAM-Sparmodus aus "
+\t\t\t\t\t\t "und starte neu.");
+\t\t\treturn;
+\t\t}
+
+\t\tbool ok = false;
+\t\tQString url = QInputDialog::getText(""")
+replace(BASIC, "\tauto updatePreviewSaver = [this]() {\n",
+        """\textras->addSeparator();
+\tQAction *ramSaver = extras->addAction("RAM-Sparmodus (ohne Overlays und Browser-Quellen)");
+\tramSaver->setCheckable(true);
+\tramSaver->setChecked(config_get_bool(App()->GetAppConfig(), "General", "AufnahmeRamSparmodus"));
+\tconnect(ramSaver, &QAction::toggled, this, [this](bool on) {
+\t\tconfig_set_bool(App()->GetAppConfig(), "General", "AufnahmeRamSparmodus", on);
+\t\tconfig_save_safe(App()->GetAppConfig(), "tmp", nullptr);
+\t\tQMessageBox::information(this, "RAM-Sparmodus", "Gilt nach dem nächsten Start der App.");
+\t});
+
+\tauto updatePreviewSaver = [this]() {
+""")
+
 shutil.copytree(overlay, obs, dirs_exist_ok=True)
 print("OK: Aufname-App Aenderungen angewendet")
