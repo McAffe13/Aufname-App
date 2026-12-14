@@ -263,5 +263,12 @@ replace(BASIC, "\textras->addSeparator();\n\tQAction *ramSaver",
 \textras->addSeparator();
 \tQAction *ramSaver""")
 
+# 18. Studio-Modus raus: Knopf ausblenden und nie einschalten (auch nicht per Hotkey)
+replace("frontend/widgets/OBSBasic_StudioMode.cpp",
+        "void OBSBasic::SetPreviewProgramMode(bool enabled)\n{\n",
+        "void OBSBasic::SetPreviewProgramMode(bool enabled)\n{\n\tif (enabled)\n\t\treturn;\n\n")
+replace("frontend/widgets/OBSBasicControls.cpp", "\tconnect(\n\t\tui->modeSwitch,",
+        "\tui->modeSwitch->setVisible(false);\n\tconnect(\n\t\tui->modeSwitch,")
+
 shutil.copytree(overlay, obs, dirs_exist_ok=True)
 print("OK: Aufname-App Aenderungen angewendet")
